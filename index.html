@@ -1,6 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,8 +23,33 @@
 
 <body>
 
+  <!-- BACKGROUND EFFECTS -->
+
   <div class="noise"></div>
   <div class="cursor-glow"></div>
+
+
+  <!-- SIMULATED AI BUILDERS -->
+
+  <div class="builder-cursors" aria-hidden="true">
+
+    <div class="ai-cursor cursor-one">
+      <span class="pointer-icon">➤</span>
+      <span class="cursor-name">SHREYANSH.AI</span>
+    </div>
+
+    <div class="ai-cursor cursor-two">
+      <span class="pointer-icon">➤</span>
+      <span class="cursor-name">DESIGN ENGINE</span>
+    </div>
+
+    <div class="ai-cursor cursor-three">
+      <span class="pointer-icon">➤</span>
+      <span class="cursor-name">CODE BUILDER</span>
+    </div>
+
+  </div>
+
 
   <!-- NAVIGATION -->
 
@@ -48,6 +74,24 @@
     </button>
 
   </header>
+
+
+  <!-- AUTOMATIC EXPERIENCE CONTROL -->
+
+  <button
+    id="auto-control"
+    class="auto-control"
+    type="button"
+    aria-pressed="true"
+    aria-label="Pause or resume automatic scrolling">
+
+    <span class="auto-indicator"></span>
+
+    <span id="auto-label">AUTO EXPERIENCE ON</span>
+
+    <span class="auto-icon">Ⅱ</span>
+
+  </button>
 
 
   <!-- HERO SECTION -->
@@ -99,9 +143,12 @@
       <div class="orbit orbit-two"></div>
 
       <div class="avatar-frame">
+
         <img
           src="assets/shreyansh-avatar.png"
-          alt="Shreyansh illustrated avatar">
+          alt="Shreyansh illustrated avatar"
+          loading="eager">
+
       </div>
 
       <span class="avatar-label top-label">
@@ -129,6 +176,7 @@
   <!-- MOVING TEXT -->
 
   <section class="ticker">
+
     <div class="ticker-track">
 
       <span>CREATIVITY ✳</span>
@@ -144,6 +192,7 @@
       <span>EXPERIMENTATION ✳</span>
 
     </div>
+
   </section>
 
 
@@ -451,4 +500,5 @@
   <script src="script.js"></script>
 
 </body>
+
 </html>
