@@ -1152,3 +1152,495 @@ footer small {
   }
 
 }
+
+/* ==========================================
+   SHREYANSH — IMMERSIVE EXPERIENCE UPGRADE
+========================================== */
+
+
+/* ==========================================
+   1. AUTOMATIC EXPERIENCE CONTROL
+========================================== */
+
+.auto-control {
+  position: fixed;
+  z-index: 20;
+
+  top: 100px;
+  right: 25px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 16px;
+
+  background: rgba(12, 12, 12, 0.88);
+  border: 1px solid #f5d54755;
+  border-radius: 3px;
+
+  color: var(--yellow);
+
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+
+  cursor: pointer;
+  backdrop-filter: blur(15px);
+
+  transition: .3s;
+}
+
+.auto-control:hover {
+  background: #f5d547;
+  color: #080808;
+  box-shadow: 0 0 25px #f5d54733;
+}
+
+.auto-control.paused {
+  border-color: #777;
+  color: #aaa;
+}
+
+.auto-indicator {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+
+  background: #f5d547;
+  box-shadow: 0 0 12px #f5d547;
+
+  animation: indicatorPulse 1.5s infinite;
+}
+
+.auto-control.paused .auto-indicator {
+  background: #777;
+  box-shadow: none;
+  animation: none;
+}
+
+.auto-icon {
+  font-size: 13px;
+  margin-left: 5px;
+}
+
+
+/* ==========================================
+   2. SELF-BUILDING TEXT
+========================================== */
+
+.build-char {
+  display: inline-block;
+
+  opacity: 0;
+  transform: translateY(12px);
+
+  filter: blur(5px);
+
+  transition:
+    opacity .35s ease,
+    transform .35s ease,
+    filter .35s ease;
+
+  will-change: opacity, transform;
+}
+
+.build-char.built {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+.building-heading {
+  position: relative;
+}
+
+.building-heading::after {
+  content: "";
+
+  position: absolute;
+  bottom: -12px;
+  left: 0;
+
+  width: 0;
+  height: 2px;
+
+  background: var(--yellow);
+
+  box-shadow: 0 0 15px #f5d547;
+
+  transition: width 1s ease 1s;
+}
+
+.building-heading.build-complete::after {
+  width: 65px;
+}
+
+
+/* ==========================================
+   3. MULTIPLE AI CURSORS
+========================================== */
+
+.builder-cursors {
+  position: fixed;
+  inset: 0;
+
+  z-index: 15;
+
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ai-cursor {
+  position: absolute;
+
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  opacity: 0;
+
+  font-family: "DM Sans", sans-serif;
+
+  animation:
+    cursorAppear .8s ease forwards,
+    cursorFloat 12s ease-in-out infinite alternate;
+}
+
+.pointer-icon {
+  font-size: 23px;
+  font-weight: 900;
+
+  text-shadow: 0 0 15px currentColor;
+
+  transform: rotate(-35deg);
+}
+
+.cursor-name {
+  padding: 5px 8px;
+
+  background: #f5d547;
+  color: #080808;
+
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .8px;
+
+  white-space: nowrap;
+}
+
+
+/* INDIVIDUAL CURSORS */
+
+.cursor-one {
+  color: #f5d547;
+
+  top: 25%;
+  left: 65%;
+
+  animation-delay: 0s, 0s;
+}
+
+.cursor-two {
+  color: #55d8ff;
+
+  top: 65%;
+  left: 20%;
+
+  animation-delay: .7s, -3s;
+}
+
+.cursor-three {
+  color: #c28cff;
+
+  top: 45%;
+  left: 80%;
+
+  animation-delay: 1.2s, -6s;
+}
+
+.cursor-two .cursor-name {
+  background: #55d8ff;
+}
+
+.cursor-three .cursor-name {
+  background: #c28cff;
+}
+
+
+/* ==========================================
+   4. REVEAL ANIMATIONS
+========================================== */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+
+  transition:
+    opacity .9s ease,
+    transform .9s cubic-bezier(.2,.7,.2,1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.project-card.reveal {
+  transition-delay: .1s;
+}
+
+.project-card:nth-child(2).reveal {
+  transition-delay: .25s;
+}
+
+
+/* ==========================================
+   5. AVATAR ANIMATION ENHANCEMENTS
+========================================== */
+
+.avatar-frame {
+  overflow: hidden;
+  transition: .5s ease;
+}
+
+.avatar-frame img {
+  object-position: center center;
+  transition: transform .7s ease;
+}
+
+.avatar-container:hover .avatar-frame img {
+  transform: scale(1.06);
+}
+
+.avatar-container:hover .orbit-one {
+  animation-duration: 8s;
+}
+
+.avatar-container:hover .orbit-two {
+  animation-duration: 15s;
+}
+
+.avatar-label {
+  z-index: 3;
+  white-space: nowrap;
+}
+
+
+/* ==========================================
+   6. PROJECT CARD EFFECTS
+========================================== */
+
+.project-card {
+  transform-style: preserve-3d;
+}
+
+.project-visual {
+  isolation: isolate;
+}
+
+.project-visual::after {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    120deg,
+    transparent 30%,
+    #ffffff0b 50%,
+    transparent 70%
+  );
+
+  transform: translateX(-100%);
+  transition: transform .8s ease;
+
+  pointer-events: none;
+}
+
+.project-card:hover .project-visual::after {
+  transform: translateX(100%);
+}
+
+.project-card:hover .hud-circle {
+  box-shadow:
+    0 0 35px #36d6cb55,
+    0 0 90px #36d6cb22;
+}
+
+
+/* ==========================================
+   7. CONTACT ANIMATION
+========================================== */
+
+.contact-orb {
+  animation: orbFloat 8s ease-in-out infinite alternate;
+}
+
+.contact-content .primary-button {
+  position: relative;
+  z-index: 2;
+}
+
+
+/* ==========================================
+   8. NAVIGATION ENHANCEMENTS
+========================================== */
+
+.nav-links a {
+  position: relative;
+}
+
+.nav-links a::after {
+  content: "";
+
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+
+  width: 0;
+  height: 1px;
+
+  background: var(--yellow);
+
+  transition: width .3s ease;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+
+/* ==========================================
+   9. ANIMATION KEYFRAMES
+========================================== */
+
+@keyframes indicatorPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: .35;
+    transform: scale(.7);
+  }
+}
+
+@keyframes cursorAppear {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: .9;
+  }
+}
+
+@keyframes cursorFloat {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  25% {
+    transform: translate(35px, 20px);
+  }
+
+  50% {
+    transform: translate(-15px, 45px);
+  }
+
+  75% {
+    transform: translate(45px, -15px);
+  }
+
+  100% {
+    transform: translate(-20px, -30px);
+  }
+}
+
+@keyframes orbFloat {
+  from {
+    transform: translateY(-15px);
+  }
+
+  to {
+    transform: translateY(25px);
+  }
+}
+
+
+/* ==========================================
+   10. MOBILE OPTIMIZATION
+========================================== */
+
+@media (max-width: 650px) {
+
+  .auto-control {
+    top: 80px;
+    right: 12px;
+
+    padding: 10px 12px;
+    font-size: 8px;
+  }
+
+  .builder-cursors {
+    opacity: .65;
+  }
+
+  .cursor-one {
+    top: 28%;
+    left: 65%;
+  }
+
+  .cursor-two {
+    top: 55%;
+    left: 5%;
+  }
+
+  .cursor-three {
+    top: 75%;
+    left: 60%;
+  }
+
+  .cursor-name {
+    font-size: 7px;
+    padding: 4px 6px;
+  }
+
+  .pointer-icon {
+    font-size: 18px;
+  }
+
+  .avatar-frame {
+    padding: 5px;
+  }
+
+}
+
+
+/* ==========================================
+   11. REDUCED MOTION
+========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ai-cursor,
+  .orbit,
+  .contact-orb,
+  .auto-indicator {
+    animation: none !important;
+  }
+
+  .build-char {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+}
